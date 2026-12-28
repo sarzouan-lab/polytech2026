@@ -91,11 +91,13 @@ T = {
             ("Certify the design", "Our delegates make the findings, the statement of compliance is issued, and the STC is released with its supporting data."),
         ],
         "prog_h": "Recent and representative programs",
-        "prog_caption": "A selection. Details are shared under NDA on request.",
-        "prog_cols": ("Aircraft", "Scope", "Partners"),
+        "prog_caption": "A selection. Customer names and details are shared under NDA on request.",
+        "sup_label": "Equipment suppliers we have integrated", "sup": ["Optimares", "RAVE", "Honeywell"],
+        "prog_cols": ("Aircraft", "Scope", "Supplier"),
         "prog": [
-            ("A330-200/-300, A321", "Air Transat cabin renewal: new business, premium economy and economy seats, with installation approval by STC", "Optimares"),
-            ("A330, A321", "Air Transat seatback IFE and in-seat power installation", "RAVE"),
+            ("A330-200/-300, A321", "Multi-class cabin renewal for a North American airline, in progress: new seats in every class, with installation approval by STC", ""),
+            ("A330, A321", "Seatback IFE and in-seat power installation, in progress", ""),
+            ("A330-200/-300", "Complete cabin reconfiguration for a Canadian airline, in service today", ""),
             ("A330, A321", "Partitions and class dividers", ""),
             ("A330-200/-300", "Floor covering replacement with a lighter material", ""),
             ("B767-300ER", "VIP cabin reconfiguration, including cabin management system, water and waste system changes and flight testing", "Honeywell"),
@@ -160,11 +162,13 @@ T = {
             ("Certifier la conception", "Nos délégués établissent les constats, la déclaration de conformité est émise et le CTS est délivré avec ses données à l'appui."),
         ],
         "prog_h": "Programmes récents et représentatifs",
-        "prog_caption": "Une sélection. Les détails sont communiqués sur demande, sous entente de confidentialité.",
-        "prog_cols": ("Aéronef", "Portée", "Partenaires"),
+        "prog_caption": "Une sélection. Les noms des clients et les détails sont communiqués sur demande, sous entente de confidentialité.",
+        "sup_label": "Équipementiers dont nous avons intégré les produits", "sup": ["Optimares", "RAVE", "Honeywell"],
+        "prog_cols": ("Aéronef", "Portée", "Fournisseur"),
         "prog": [
-            ("A330-200/-300, A321", "Renouvellement de cabine d'Air Transat : nouveaux sièges affaires, économie privilège et économie, avec approbation de l'installation par CTS", "Optimares"),
-            ("A330, A321", "Installation de l'IFE aux dossiers de sièges et de l'alimentation aux sièges d'Air Transat", "RAVE"),
+            ("A330-200/-300, A321", "Renouvellement de cabine multiclasse pour un transporteur nord-américain, en cours : nouveaux sièges dans toutes les classes, avec approbation de l'installation par CTS", ""),
+            ("A330, A321", "Installation de l'IFE aux dossiers de sièges et de l'alimentation aux sièges, en cours", ""),
+            ("A330-200/-300", "Reconfiguration complète de cabine pour un transporteur canadien, en service aujourd'hui", ""),
             ("A330, A321", "Cloisons et séparateurs de classe", ""),
             ("A330-200/-300", "Remplacement du revêtement de plancher par un matériau plus léger", ""),
             ("B767-300ER", "Réaménagement de cabine VIP, y compris le système de gestion de cabine, les modifications des circuits d'eau et d'eaux usées et les essais en vol", "Honeywell"),
@@ -198,6 +202,7 @@ def page(t):
     proc = "".join(f"<li><h3>{h}</h3><p>{p}</p></li>" for h, p in t["proc"])
     prog = "".join(f'<tr><th scope="row">{a}</th><td>{s}</td><td>{p}</td></tr>' for a, s, p in t["prog"])
     types = "".join(f"<li>{x}</li>" for x in t["types"])
+    sup = "".join(f"<li>{x}</li>" for x in t["sup"])
     cols = "".join(f"<div><h3>{h}</h3><p>{b}</p></div>" for h, b in t["c_cols"])
     about = "".join(f"<p>{p}</p>" for p in t["about_p"])
     certp = "".join(f"<p>{p}</p>" for p in t["cert_p"])
@@ -285,7 +290,10 @@ def page(t):
         <thead><tr><th scope="col">{c1}</th><th scope="col">{c2}</th><th scope="col">{c3}</th></tr></thead>
         <tbody>{prog}</tbody>
       </table>
-      <ul class="tags" aria-label="{t['types_label']}">{types}</ul>
+      <div class="taggroups">
+        <div><p class="taglabel">{t['types_label']}</p><ul class="tags">{types}</ul></div>
+        <div><p class="taglabel">{t['sup_label']}</p><ul class="tags">{sup}</ul></div>
+      </div>
     </div>
   </section>
 
