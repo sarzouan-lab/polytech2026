@@ -190,7 +190,7 @@ def page(t):
 <a class="skip" href="#main">{t['skip']}</a>
 <header class="masthead">
   <div class="wrap">
-    <a class="wordmark" href="{t['home']}"><img src="{t['assets']}logo-mark.svg" alt="" width="101" height="54">Polytech <span>Aero Support</span></a>
+    <a class="wordmark" href="{t['home']}"><img src="{t['assets']}logo-mark.svg" alt="" width="106" height="54">Polytech <span>Aero Support</span></a>
     <nav class="nav" aria-label="Main">{nav}<a class="lang" href="{t['other_href']}" hreflang="{t['other_label'].lower()}">{t['other_label']}</a></nav>
   </div>
 </header>
