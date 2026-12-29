@@ -21,6 +21,12 @@ T = {
         "cta1": "Request a proposal", "cta2": "See recent programs",
         "img_hero": "Engineers reviewing a drawing in a wide-body cabin during a seat retrofit, with new business class pods partly installed",
         "img_ife": "Technician fitting a seatback screen into an economy seat",
+        "img_office": "Engineer marking up a cabin layout drawing, with a seat stress analysis and a monument model on screen",
+        "img_pod": "Technician torquing a seat track fitting on a new business class pod with its wiring exposed",
+        "gal_h": "Cabins we engineer and certify",
+        "gal": [("business-suite", "Business class suite with a privacy door, seen from the aisle", "Business class suites"),
+                ("lie-flat-bed", "Business class seat converted to a fully flat bed", "Lie-flat beds"),
+                ("vip-cabin", "VIP airliner lounge with club seats, a divan and a cabin control panel", "VIP and head-of-state cabins")],
         "img_hangar": "Narrow-body aircraft in a hangar with its seats removed and an engineer checking a layout drawing",
         "img_weigh": "Aircraft main landing gear resting on low-profile platform scales, with a technician reading the indicator",
         "plan_title": "Illustrative twin-aisle cabin plan showing business, premium economy and economy zones, monuments and class dividers",
@@ -96,6 +102,12 @@ T = {
         "cta1": "Demander une proposition", "cta2": "Voir les programmes récents",
         "img_hero": "Ingénieurs consultant un plan dans une cabine de gros-porteur pendant un réaménagement, avec de nouveaux sièges affaires partiellement installés",
         "img_ife": "Technicien installant un écran dans le dossier d'un siège de classe économie",
+        "img_office": "Ingénieur annotant un plan d'aménagement de cabine, avec une analyse de contraintes de siège et un modèle de monument à l'écran",
+        "img_pod": "Technicien serrant au couple une fixation de rail sur un nouveau siège affaires dont le câblage est apparent",
+        "gal_h": "Les cabines que nous concevons et certifions",
+        "gal": [("business-suite", "Suite de classe affaires avec porte, vue depuis le couloir", "Suites de classe affaires"),
+                ("lie-flat-bed", "Siège affaires converti en lit entièrement plat", "Sièges-lits"),
+                ("vip-cabin", "Salon d'un avion de ligne VIP avec fauteuils club, divan et panneau de commande de cabine", "Cabines VIP et gouvernementales")],
         "img_hangar": "Avion monocouloir dans un hangar, sièges déposés, et ingénieur vérifiant un plan d'aménagement",
         "img_weigh": "Train principal d'un aéronef posé sur des plateformes de pesée surbaissées, avec un technicien lisant l'indicateur",
         "plan_title": "Plan illustratif d'une cabine à deux couloirs : zones affaires, économie privilège et économie, monuments et cloisons de classe",
@@ -173,6 +185,7 @@ def page(t):
     proc = "".join(f"<li><h3>{h}</h3><p>{p}</p></li>" for h, p in t["proc"])
     prog = "".join(f'<tr><th scope="row">{a}</th><td>{s}</td><td>{p}</td></tr>' for a, s, p in t["prog"])
     types = "".join(f"<li>{x}</li>" for x in t["types"])
+    gal = "".join(f'<figure><img src="{t["assets"]}img/{n}.jpg" alt="{a}" width="1800" height="1012" loading="lazy"><figcaption>{c}</figcaption></figure>' for n, a, c in t["gal"])
     sup = "".join(f"<li>{x}</li>" for x in t["sup"])
     cols = "".join(f"<div><h3>{h}</h3><p>{b}</p></div>" for h, b in t["c_cols"])
     about = "".join(f"<p>{p}</p>" for p in t["about_p"])
@@ -218,7 +231,8 @@ def page(t):
   <section class="band">
     <div class="wrap split">
       <div><h2>{t['about_h']}</h2>{about}</div>
-      <div class="titleblock">{tb}</div>
+      <div><div class="titleblock">{tb}</div>
+        <img class="photo about-photo" src="{t['assets']}img/engineering-office.jpg" alt="{t['img_office']}" width="1800" height="1012" loading="lazy"></div>
     </div>
   </section>
 
@@ -236,6 +250,8 @@ def page(t):
     <div class="wrap">
       <h2>{t['svc_h']}</h2>
       <p class="intro">{t['svc_intro']}</p>
+      <h3 class="gal-h">{t['gal_h']}</h3>
+      <div class="gallery">{gal}</div>
       <div class="svc-layout">
         <img class="photo" src="{t['assets']}img/ife-install.jpg" alt="{t['img_ife']}" width="1100" height="1467" loading="lazy">
         <ul class="services">{svc}</ul>
@@ -279,7 +295,7 @@ def page(t):
     </div>
   </section>
 
-  <div class="hero-photo band-photo"><img src="{t['assets']}img/hangar-transition.jpg" alt="{t['img_hangar']}" width="1800" height="1012" loading="lazy"></div>
+  <div class="hero-photo band-photo"><img src="{t['assets']}img/pod-install.jpg" alt="{t['img_pod']}" width="1800" height="1012" loading="lazy"></div>
 
   <section class="band contact" id="contact">
     <div class="wrap">

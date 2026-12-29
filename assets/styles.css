@@ -91,6 +91,14 @@ a:hover { color: var(--blue-deep); }
 #weighing .figure-stat { margin-top: 1.6rem; font-size: clamp(2.4rem, 5vw, 3.8rem); }
 @media (max-width: 860px) { .svc-layout { grid-template-columns: 1fr; } .svc-layout .photo { aspect-ratio: 16 / 10; } }
 
+.about-photo { margin-top: 1.4rem; aspect-ratio: 16 / 9; object-fit: cover; }
+.gal-h { font-family: var(--display); font-stretch: 80%; font-size: 1.3rem; margin: 0 0 0.9rem; }
+.gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-bottom: clamp(2rem, 4vw, 3rem); }
+.gallery figure { margin: 0; }
+.gallery img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.gallery figcaption { font-weight: 700; margin-top: 0.5rem; font-size: 0.98rem; }
+@media (max-width: 700px) { .gallery { grid-template-columns: 1fr; } }
+
 /* Sections */
 .band { padding-block: clamp(3rem, 7vw, 5.5rem); }
 .band.fog { background: var(--fog); }
