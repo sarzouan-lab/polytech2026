@@ -108,3 +108,29 @@ def cabin_svg(title, callouts=(), weighing=False, sheet_label="LAYOUT, ILLUSTRAT
              f'<text x="1036" y="313">SCALE: NONE</text><text x="1126" y="313">SHEET 1 OF 1</text></g>')
     g.append('</g>')
     return "".join(o + g) + "</svg>"
+
+
+def trend_svg(title=""):
+    """Illustrative engine trend chart (not customer data)."""
+    import math
+    W, H = 1200, 330
+    o = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="{title}" xmlns="http://www.w3.org/2000/svg" font-family="Inter, Arial, sans-serif">']
+    for x in range(0, W + 1, 40):
+        o.append(f'<line x1="{x}" y1="0" x2="{x}" y2="{H}" stroke="#1a3044"/>')
+    for y in range(10, H, 40):
+        o.append(f'<line x1="0" y1="{y}" x2="{W}" y2="{y}" stroke="#1a3044"/>')
+    o.append('<line x1="70" y1="290" x2="1150" y2="290" stroke="#8fa3b5" stroke-width="1.5"/><line x1="70" y1="30" x2="70" y2="290" stroke="#8fa3b5" stroke-width="1.5"/>')
+    o.append('<line x1="70" y1="88" x2="1150" y2="88" stroke="#f5a623" stroke-width="1.5" stroke-dasharray="8 6"/><text x="1145" y="80" text-anchor="end" font-size="13" fill="#f5a623">ALERT LIMIT</text>')
+    def line(col, base, slope, amp, ph, w=2.6):
+        pts = []
+        for i in range(0, 91):
+            x = 70 + i * 12
+            y = base - slope * i + amp * math.sin(i * 0.55 + ph) + amp * 0.5 * math.sin(i * 1.7 + ph * 2)
+            pts.append(f"{x},{y:.1f}")
+        o.append(f'<polyline points="{" ".join(pts)}" fill="none" stroke="{col}" stroke-width="{w}" stroke-linejoin="round"/>')
+    line("#6fa8e6", 250, 0.55, 7, 0.4); line("#b9c52f", 205, 1.15, 6, 1.9); line("#dfe6ec", 270, 0.2, 5, 3.1, 2)
+    for x, lab in ((90, "EGT MARGIN"), (300, "FUEL FLOW"), (500, "VIBRATION")):
+        pass
+    o.append('<g font-size="13" fill="#dfe6ec"><rect x="92" y="40" width="14" height="4" fill="#b9c52f"/><text x="114" y="46">EGT DEVIATION</text><rect x="262" y="40" width="14" height="4" fill="#6fa8e6"/><text x="284" y="46">FUEL FLOW</text><rect x="402" y="40" width="14" height="4" fill="#dfe6ec"/><text x="424" y="46">VIBRATION</text></g>')
+    o.append('<text x="610" y="316" text-anchor="middle" font-size="12" fill="#8fa3b5">FLIGHTS (ILLUSTRATIVE DATA)</text>')
+    return "".join(o) + "</svg>"
