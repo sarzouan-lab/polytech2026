@@ -70,7 +70,7 @@ a:hover { color: var(--blue-deep); }
 
 /* Cabin plan: the signature element */
 .plan { margin-top: clamp(2.5rem, 5vw, 4rem); background: var(--ink); color: var(--paper); }
-.plan .wrap { padding-block: 2rem 1.6rem; }
+.plan .wrap { padding-block: 1.2rem 1.4rem; }
 .plan svg { display: block; width: 100%; height: auto; }
 .plan-caption { display: flex; flex-wrap: wrap; gap: 0.4rem 2rem; justify-content: space-between; margin-top: 1rem; font-size: 0.9rem; color: #b8c4cf; }
 .plan-key { display: flex; flex-wrap: wrap; gap: 1.2rem; list-style: none; margin: 0; padding: 0; }

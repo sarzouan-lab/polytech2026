@@ -6,44 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).parent
 
 
-def cabin_svg(title):
-    """Generic twin-aisle cabin plan (illustrative, not a customer layout)."""
-    W, H = 1200, 190
-    out = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="{title}" xmlns="http://www.w3.org/2000/svg">']
-    # fuselage outline
-    out.append('<path d="M70 95 C70 40 150 22 250 22 L1090 22 C1150 22 1185 70 1185 95 '
-               'C1185 120 1150 168 1090 168 L250 168 C150 168 70 150 70 95 Z" '
-               'fill="none" stroke="#7d8e9d" stroke-width="2"/>')
-    out.append('<path d="M70 95 C40 95 22 95 12 95" stroke="#7d8e9d" stroke-width="2" fill="none"/>')
-
-    def monument(x, w=26):
-        out.append(f'<rect x="{x}" y="40" width="{w}" height="34" fill="none" stroke="#7d8e9d" stroke-width="1.5"/>')
-        out.append(f'<rect x="{x}" y="116" width="{w}" height="34" fill="none" stroke="#7d8e9d" stroke-width="1.5"/>')
-
-    def divider(x):
-        out.append(f'<line x1="{x}" y1="30" x2="{x}" y2="160" stroke="#ffffff" stroke-width="2" stroke-dasharray="5 4"/>')
-
-    def rows(x0, n, pitch, groups, size, fill):
-        # groups: list of (y_start, seats) blocks across the cabin
-        for r in range(n):
-            x = x0 + r * pitch
-            for y0, seats in groups:
-                for s in range(seats):
-                    out.append(f'<rect x="{x}" y="{y0 + s * (size + 2)}" width="{size}" height="{size}" fill="{fill}"/>')
-        return x0 + n * pitch
-
-    monument(170)
-    x = rows(212, 3, 34, [(38, 2), (82, 2), (126, 2)], 12, "#b9c52f")
-    divider(x + 4)
-    x = rows(x + 16, 4, 24, [(36, 2), (76, 3), (130, 2)], 11, "#6fa8e6")
-    divider(x + 2)
-    monument(x + 12)
-    x = rows(x + 50, 14, 18, [(34, 3), (78, 3), (122, 3)], 10, "#e9eef2")
-    monument(x + 6)
-    x = rows(x + 44, 16, 18, [(34, 3), (78, 3), (122, 3)], 10, "#e9eef2")
-    monument(x + 6)
-    out.append('</svg>')
-    return "".join(out)
+from cabin import cabin_svg  # illustrative layout drawing
 
 
 T = {
@@ -58,7 +21,7 @@ T = {
         "cta1": "Request a proposal", "cta2": "See recent programs",
         "plan_title": "Illustrative twin-aisle cabin plan showing business, premium economy and economy zones, monuments and class dividers",
         "plan_note": "Illustrative layout. Every seat, monument and divider in a reconfigured cabin needs approved data.",
-        "key": [("#b9c52f", "Business"), ("#6fa8e6", "Premium economy"), ("#e9eef2", "Economy")],
+        "key": [("#b9c52f", "Zone A, business"), ("#6fa8e6", "Zone B, premium economy"), ("#dfe6ec", "Zone C, economy")],
         "about_h": "An airline engineering office with its own approval authority",
         "about_p": [
             "Our core team came from airline technical departments, and we have supported operators since 1990. We know what a modification has to survive after the certificate is issued: a heavy check schedule, a line mechanic at 3 a.m., and a records audit ten years later.",
@@ -129,7 +92,7 @@ T = {
         "cta1": "Demander une proposition", "cta2": "Voir les programmes récents",
         "plan_title": "Plan illustratif d'une cabine à deux couloirs : zones affaires, économie privilège et économie, monuments et cloisons de classe",
         "plan_note": "Aménagement illustratif. Chaque siège, monument et cloison d'une cabine réaménagée exige des données approuvées.",
-        "key": [("#b9c52f", "Affaires"), ("#6fa8e6", "Économie privilège"), ("#e9eef2", "Économie")],
+        "key": [("#b9c52f", "Zone A, affaires"), ("#6fa8e6", "Zone B, économie privilège"), ("#dfe6ec", "Zone C, économie")],
         "about_h": "Un bureau d'ingénierie de transporteur doté de son propre pouvoir d'approbation",
         "about_p": [
             "Notre équipe vient des services techniques des transporteurs aériens et nous soutenons les exploitants depuis 1990. Nous savons ce qu'une modification doit traverser après la délivrance du certificat : un calendrier de visites lourdes, un technicien de ligne à 3 h du matin et une vérification des dossiers dix ans plus tard.",
