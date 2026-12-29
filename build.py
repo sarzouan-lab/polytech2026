@@ -39,7 +39,7 @@ T = {
         "svc_intro": "One contract can cover the whole modification or only the part your team does not have capacity for.",
         "svc": [
             ("Turnkey modification and STC packages", "Certification plan, engineering design, structural and electrical substantiation, test plans and reports, manual and MMEL supplements, through to STC issuance."),
-            ("Cabin and IFE retrofit engineering", "Seat installations in every class, layout changes, in-flight entertainment and in-seat power, class dividers, lighting, floor coverings and lavatory systems."),
+            ("Cabin and IFE retrofit engineering", "Lie-flat pods and suites, premium economy and economy seats, layout changes, seatback entertainment, in-seat power and Wi-Fi connectivity, class dividers, lighting, floor coverings and lavatory systems."),
             ("Integration for seat and IFE suppliers", "We review supplier certification data against the airframer's installation requirements and the regulations, close the gaps, and carry the installation approval."),
             ("Airline technical and engineering services", "Maintenance and flight operations engineering support, sized for operators that do not carry a full engineering department."),
             ("Performance and fuel monitoring", "Engine and aircraft performance and health monitoring, and fuel conservation monitoring."),
@@ -58,8 +58,8 @@ T = {
         "sup_label": "Equipment suppliers we have integrated", "sup": ["Optimares", "RAVE", "Honeywell"],
         "prog_cols": ("Aircraft", "Scope", "Supplier"),
         "prog": [
-            ("A330-200/-300, A321", "Multi-class cabin renewal for a North American airline, in progress: new seats in every class, with installation approval by STC", ""),
-            ("A330, A321", "Seatback IFE and in-seat power installation, in progress", ""),
+            ("A330-200/-300, A321", "Multi-class cabin renewal for a North American airline, in progress: lie-flat business pods and suites, premium economy and economy seats, with installation approval by STC", ""),
+            ("A330, A321", "Seatback IFE, in-seat power and onboard Wi-Fi internet connectivity, in progress", ""),
             ("A330-200/-300", "Complete cabin reconfiguration for a Canadian airline, in service today", ""),
             ("A330, A321", "Partitions and class dividers", ""),
             ("A330-200/-300", "Floor covering replacement with a lighter material", ""),
@@ -110,7 +110,7 @@ T = {
         "svc_intro": "Un même contrat peut couvrir toute la modification ou seulement la partie pour laquelle votre équipe manque de capacité.",
         "svc": [
             ("Modifications clés en main et dossiers de CTS", "Plan de certification, conception, justification structurale et électrique, plans et rapports d'essais, suppléments aux manuels et à la LMER, jusqu'à la délivrance du CTS."),
-            ("Ingénierie de réaménagement de cabine et d'IFE", "Installation de sièges de toutes les classes, changements d'aménagement, divertissement en vol et alimentation aux sièges, cloisons de classe, éclairage, revêtements de plancher et systèmes de toilettes."),
+            ("Ingénierie de réaménagement de cabine et d'IFE", "Sièges-lits et suites, sièges d'économie privilège et d'économie, changements d'aménagement, divertissement aux sièges, alimentation aux sièges et connectivité Wi-Fi, cloisons de classe, éclairage, revêtements de plancher et systèmes de toilettes."),
             ("Intégration pour les fournisseurs de sièges et d'IFE", "Nous examinons les données de certification du fournisseur au regard des exigences d'installation de l'avionneur et de la réglementation, comblons les écarts et portons l'approbation de l'installation."),
             ("Services techniques et d'ingénierie pour transporteurs", "Soutien en ingénierie de maintenance et d'exploitation, à la mesure des exploitants qui n'ont pas de service d'ingénierie complet."),
             ("Suivi des performances et du carburant", "Suivi des performances et de l'état des moteurs et des aéronefs, et suivi de l'économie de carburant."),
@@ -129,8 +129,8 @@ T = {
         "sup_label": "Équipementiers dont nous avons intégré les produits", "sup": ["Optimares", "RAVE", "Honeywell"],
         "prog_cols": ("Aéronef", "Portée", "Fournisseur"),
         "prog": [
-            ("A330-200/-300, A321", "Renouvellement de cabine multiclasse pour un transporteur nord-américain, en cours : nouveaux sièges dans toutes les classes, avec approbation de l'installation par CTS", ""),
-            ("A330, A321", "Installation de l'IFE aux dossiers de sièges et de l'alimentation aux sièges, en cours", ""),
+            ("A330-200/-300, A321", "Renouvellement de cabine multiclasse pour un transporteur nord-américain, en cours : sièges-lits et suites en classe affaires, sièges d'économie privilège et d'économie, avec approbation de l'installation par CTS", ""),
+            ("A330, A321", "IFE aux dossiers de sièges, alimentation aux sièges et connectivité Internet Wi-Fi à bord, en cours", ""),
             ("A330-200/-300", "Reconfiguration complète de cabine pour un transporteur canadien, en service aujourd'hui", ""),
             ("A330, A321", "Cloisons et séparateurs de classe", ""),
             ("A330-200/-300", "Remplacement du revêtement de plancher par un matériau plus léger", ""),
