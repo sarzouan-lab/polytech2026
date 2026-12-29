@@ -19,6 +19,10 @@ T = {
         "h1": "From cabin concept to Supplemental Type Certificate",
         "lede": "Polytech Aero Support designs, substantiates and certifies aircraft modifications for airlines, lessors and equipment manufacturers. We hold a full delegation of authority from Transport Canada, so the engineering and the approval come from one team.",
         "cta1": "Request a proposal", "cta2": "See recent programs",
+        "img_hero": "Engineers reviewing a drawing in a wide-body cabin during a seat retrofit, with new business class pods partly installed",
+        "img_ife": "Technician fitting a seatback screen into an economy seat",
+        "img_hangar": "Narrow-body aircraft in a hangar with its seats removed and an engineer checking a layout drawing",
+        "img_weigh": "Aircraft main landing gear resting on low-profile platform scales, with a technician reading the indicator",
         "plan_title": "Illustrative twin-aisle cabin plan showing business, premium economy and economy zones, monuments and class dividers",
         "plan_note": "Illustrative layout. Every seat, monument and divider in a reconfigured cabin needs approved data.",
         "key": [("#b9c52f", "Zone A, business"), ("#6fa8e6", "Zone B, premium economy"), ("#dfe6ec", "Zone C, economy")],
@@ -90,6 +94,10 @@ T = {
         "h1": "Du concept de cabine au certificat de type supplémentaire",
         "lede": "Polytech Aero Support conçoit, justifie et certifie des modifications d'aéronefs pour les transporteurs, les locateurs et les équipementiers. Nous détenons une pleine délégation de pouvoirs de Transports Canada : l'ingénierie et l'approbation viennent de la même équipe.",
         "cta1": "Demander une proposition", "cta2": "Voir les programmes récents",
+        "img_hero": "Ingénieurs consultant un plan dans une cabine de gros-porteur pendant un réaménagement, avec de nouveaux sièges affaires partiellement installés",
+        "img_ife": "Technicien installant un écran dans le dossier d'un siège de classe économie",
+        "img_hangar": "Avion monocouloir dans un hangar, sièges déposés, et ingénieur vérifiant un plan d'aménagement",
+        "img_weigh": "Train principal d'un aéronef posé sur des plateformes de pesée surbaissées, avec un technicien lisant l'indicateur",
         "plan_title": "Plan illustratif d'une cabine à deux couloirs : zones affaires, économie privilège et économie, monuments et cloisons de classe",
         "plan_note": "Aménagement illustratif. Chaque siège, monument et cloison d'une cabine réaménagée exige des données approuvées.",
         "key": [("#b9c52f", "Zone A, affaires"), ("#6fa8e6", "Zone B, économie privilège"), ("#dfe6ec", "Zone C, économie")],
@@ -204,12 +212,7 @@ def page(t):
         <a class="button" href="#programs">{t['cta2']}</a>
       </div>
     </div>
-    <div class="plan">
-      <div class="wrap">
-        {cabin_svg(t['plan_title'])}
-        <div class="plan-caption"><ul class="plan-key">{key}</ul><span>{t['plan_note']}</span></div>
-      </div>
-    </div>
+    <div class="hero-photo"><img src="{t['assets']}img/cabin-retrofit.jpg" alt="{t['img_hero']}" width="1800" height="1012"></div>
   </section>
 
   <section class="band">
@@ -233,7 +236,10 @@ def page(t):
     <div class="wrap">
       <h2>{t['svc_h']}</h2>
       <p class="intro">{t['svc_intro']}</p>
-      <ul class="services">{svc}</ul>
+      <div class="svc-layout">
+        <img class="photo" src="{t['assets']}img/ife-install.jpg" alt="{t['img_ife']}" width="1100" height="1467" loading="lazy">
+        <ul class="services">{svc}</ul>
+      </div>
     </div>
   </section>
 
@@ -242,6 +248,12 @@ def page(t):
       <h2>{t['proc_h']}</h2>
       <p class="intro">{t['proc_intro']}</p>
       <ol class="phases">{proc}</ol>
+    </div>
+    <div class="plan">
+      <div class="wrap">
+        {cabin_svg(t['plan_title'])}
+        <div class="plan-caption"><ul class="plan-key">{key}</ul><span>{t['plan_note']}</span></div>
+      </div>
     </div>
   </section>
 
@@ -262,10 +274,12 @@ def page(t):
 
   <section class="band" id="weighing">
     <div class="wrap split">
-      <p class="figure-stat">{t['w_stat']}<small>{t['w_stat_note']}</small></p>
-      <div><h2>{t['w_h']}</h2>{wp}</div>
+      <img class="photo" src="{t['assets']}img/weighing.jpg" alt="{t['img_weigh']}" width="1800" height="1012" loading="lazy">
+      <div><h2>{t['w_h']}</h2>{wp}<p class="figure-stat">{t['w_stat']}<small>{t['w_stat_note']}</small></p></div>
     </div>
   </section>
+
+  <div class="hero-photo band-photo"><img src="{t['assets']}img/hangar-transition.jpg" alt="{t['img_hangar']}" width="1800" height="1012" loading="lazy"></div>
 
   <section class="band contact" id="contact">
     <div class="wrap">
